@@ -1,10 +1,12 @@
-# Deriverse Trading Analytics Dashboard - Refactored Single-Page Implementation
+# Technical Guide — Deriverse Trading Analytics Dashboard
+
+[← Project overview and quick start](README.md)
 
 ## Overview
 
 This is a comprehensive trading analytics dashboard for Deriverse (Solana-based decentralized trading protocol) built with Next.js, React 19, TypeScript, and Tailwind CSS. The dashboard is fully client-side with localStorage persistence, requiring no backend or database.
 
-## ✅ All 14 Competition Requirements Implemented
+## Competition feature coverage
 
 1. **PnL Tracking** - Net PnL after fees with gross/realized calculations
 2. **Volume & Fee Analysis** - Total fees, fee impact percentage, fee breakdown by trade
@@ -28,7 +30,8 @@ src/
 ├── app/
 │   ├── page.tsx              # Main dashboard page (single-page implementation)
 │   ├── Home.tsx              # Landing page
-│   └── layout.tsx            # Root layout
+│   ├── layout.tsx            # Root layout
+│   └── globals.css           # Global styles with Tailwind
 ├── components/
 │   ├── ui/
 │   │   ├── card.tsx          # Card component
@@ -42,8 +45,7 @@ src/
 │   ├── behaviorEngine.ts     # Behavioral pattern detection
 │   ├── sampleTrades.ts       # Sample data generator and CSV parser
 │   └── utils.ts              # Utility functions
-└── styles/
-    └── globals.css           # Global styles with Tailwind
+
 ```
 
 ## Key Features
@@ -51,7 +53,7 @@ src/
 ### 1. Single-Page Dashboard (`src/app/page.tsx`)
 - **Three Main Tabs:**
   - **Analytics**: KPI cards, equity curve, performance tables, symbol analysis
-  - **Journal**: Trade annotation system with emotion/strategy/mistake tracking
+  - **Journal**: Trade annotation prototype with emotion/strategy/mistake fields
   - **Risk Management**: Behavioral risk analysis, session performance, drawdown monitoring
 
 ### 2. Analytics Engine (`src/lib/analytics.ts`)
@@ -81,7 +83,7 @@ Detects trading patterns:
 - **Charts**: Equity curves, pie charts for side performance
 - **Tables**: Symbol performance, recent trades, session analysis
 - **Forms**: Add trade modal, journal entry form
-- **Wallet Modal**: Connect Solana wallet (Phantom, Solflare, Magic Eden)
+- **Wallet Modal**: Links to Phantom, Solflare and Magic Eden websites; no wallet authentication
 
 ## Deriverse-Inspired Aesthetic
 
@@ -97,9 +99,12 @@ Detects trading patterns:
 
 ### Installation
 
+Install Node.js 20.9+ (a supported LTS version recommended), npm and Git before running the commands below.
+
 ```bash
-cd /home/ubuntu/deriverse-dashboard-final
-npm install
+git clone https://github.com/sanadabuamirah-commits/deriverse-trading-dashboard.git
+cd deriverse-trading-dashboard
+npm ci
 ```
 
 ### Development Server
@@ -154,8 +159,7 @@ npm start
 
 **Journal Tab:**
 - Record emotions, strategies, and lessons from trades
-- Track behavioral patterns over time
-- Build trading discipline
+- Explore the annotation form; the current implementation confirms submission and resets the form without persisting entries
 
 **Risk Management Tab:**
 - Monitor behavioral risk flags
@@ -165,7 +169,7 @@ npm start
 
 ## Data Persistence
 
-All trades are automatically saved to browser localStorage under the key `deriverse_trades`. Data persists across browser sessions but is local to each browser/device.
+All trades are automatically saved to browser localStorage under the key `deriverse_trades`. Data persists across browser sessions but is local to each browser/device. Journal annotations are not currently persisted.
 
 ## Technical Stack
 
@@ -184,12 +188,12 @@ All trades are automatically saved to browser localStorage under the key `derive
 - Safari (latest)
 - Edge (latest)
 
-## Performance Characteristics
+## Current limitations
 
-- **Initial Load**: < 2 seconds
-- **Trade Operations**: Instant (client-side)
-- **Chart Rendering**: Smooth with 200+ trades
-- **Memory Usage**: Minimal (localStorage-based)
+- No live exchange integration, wallet authentication or on-chain data retrieval.
+- Journal annotations are a prototype interface rather than a persistent record system.
+- Financial calculations and performance have not been independently validated for production use.
+- Loading sample data appends synthetic records to the existing dataset.
 
 ## Future Enhancements
 
@@ -223,6 +227,6 @@ Potential features for future versions:
 
 For issues or questions about the dashboard, please refer to the inline code documentation and component comments throughout the codebase.
 
-## License
+## Project context
 
-Built for Deriverse Trading Analytics Competition 2026
+Built for Deriverse Trading Analytics Competition 2026.
